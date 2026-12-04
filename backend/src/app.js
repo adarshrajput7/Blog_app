@@ -31,9 +31,9 @@ app.use('/api/v1/comment', commentRouter)
 
 app.use(express.static(path.join(_dirname,"/frontend/dist")))
 
-// app.get('*', (_, res) => {
-//     res.sendFile(path.resolve,"frontend", "dist", "index.html")
-// })
+app.get('/{*splat}', (_, res) => {
+    res.sendFile(path.resolve(_dirname, "frontend", "dist", "index.html"))
+})
 
 
 

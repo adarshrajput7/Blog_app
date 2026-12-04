@@ -1,4 +1,4 @@
-import { Search, X } from "lucide-react";
+import { Search, User, X } from "lucide-react";
 import { Link, useNavigate } from "react-router-dom";
 import { Button } from "./ui/button";
 import { Input } from "./ui/input";
@@ -280,8 +280,8 @@ const Navbar = () => {
                                 </DropdownMenu>
                             ) : (
                                 <Link to="/login" className="flex h-10 w-10 items-center justify-center ">
-                                    <FaRegUser size={17} className="md:size-6" />
-
+                                    {/* <FaRegUser size={17} className="md:size-6" /> */}
+                                    <User />
                                 </Link>
                             )}
 

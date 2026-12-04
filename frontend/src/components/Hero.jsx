@@ -67,7 +67,7 @@ const Hero = () => {
             <br />
             <span className="text-gray-400">worth your</span>
             <br />
-            <span className="bg-linear-to-r from-purple-600 via-fuchsia-500 to-blue-500 bg-clip-text text-transparent">time.</span>
+            <span className="">time.</span>
           </h1>
 
           <p className="mt-5 max-w-lg text-sm leading-6 text-gray-500 sm:mt-6 sm:text-base sm:leading-7 lg:mt-8 lg:text-lg">
