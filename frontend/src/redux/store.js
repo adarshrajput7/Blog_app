@@ -13,19 +13,24 @@ import authSlice from './authSlice'
 import blogSlice from './blogSlice'
 import commentSlice from './commentSlice'
 
+const authPersistConfig = {
+  key: 'auth',
+  storage,
+  blacklist: ['loading'], // Isse loading kabhi save nahi hoga
+}
 
 const persistConfig = {
   key: 'root',
   version: 1,
   storage,
+  blacklist: ['auth'], // auth ko upar wale config se handle kar rahe hain
 }
 
 const rootReducer = combineReducers({
-  auth: authSlice,
+  auth: persistReducer(authPersistConfig, authSlice),
   blog: blogSlice,
-  comment: commentSlice
+  comment: commentSlice,
 })
-
 
 const persistedReducer = persistReducer(persistConfig, rootReducer)
 
@@ -38,6 +43,3 @@ export const store = configureStore({
       },
     }),
 })
-
-
- 
