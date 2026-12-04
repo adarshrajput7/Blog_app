@@ -42,27 +42,54 @@ const BlogView = () => {
     const commentRef = useRef(null)
 
 
-    const handleShare = async () => {
-        if (navigator.share) {
-            try {
-                await navigator.share({
-                    title: selectedBlog?.title,
-                    text: selectedBlog?.description?.substring(0, 100),
-                    url: window.location.href,
-                });
-            } catch (error) {
-                if (error.name !== "AbortError") {
-                    await navigator.clipboard.writeText(window.location.href);
-                    setCopied(true);
-                    setTimeout(() => setCopied(false), 2000);
-                }
-            }
-        } else {
-            await navigator.clipboard.writeText(window.location.href);
-            setCopied(true);
-            setTimeout(() => setCopied(false), 2000);
-        }
+    // const handleShare = async () => {
+    //     if (navigator.share) {
+    //         try {
+    //             await navigator.share({
+    //                 title: selectedBlog?.title,
+    //                 text: selectedBlog?.description?.substring(0, 100),
+    //                 url: window.location.href,
+    //             });
+    //         } catch (error) {
+    //             if (error.name !== "AbortError") {
+    //                 await navigator.clipboard.writeText(window.location.href);
+    //                 setCopied(true);
+    //                 setTimeout(() => setCopied(false), 2000);
+    //             }
+    //         }
+    //     } else {
+    //         await navigator.clipboard.writeText(window.location.href);
+    //         setCopied(true);
+    //         setTimeout(() => setCopied(false), 2000);
+    //     }
+    // };
+
+
+    
+const handleShare = async () => {
+    const shareUrl = window.location.href;
+
+    const shareData = {
+        title: selectedBlog?.title,
+        text: `${selectedBlog?.title}\n${selectedBlog?.subtitle}`,
+        url: shareUrl,
     };
+
+    if (navigator.share) {
+        try {
+            await navigator.share(shareData);
+        } catch (error) {
+            if (error.name !== "AbortError") {
+                await navigator.clipboard.writeText(shareUrl);
+                toast.success("Link copied!");
+            }
+        }
+    } else {
+        await navigator.clipboard.writeText(shareUrl);
+        toast.success("Link copied!");
+    }
+};
+
 
     const likeHandle = async () => {
         if (!user) {
